@@ -177,6 +177,14 @@ const promptDatabase = {
     motion: 'Dynamic exterior arrival whip pan, macro textile detail cuts, smooth front-facing editorial runway tracking shot',
     notes: 'Directed and edited as a full-storyline luxury boutique commercial combining automotive arrival prestige, tactile craftsmanship details, and an editorial runway reveal.'
   },
+  'gonext': {
+    title: 'GONEXT Logistics — Cold-Chain & Delivery Commercial',
+    tools: 'AI Video Generation + Commercial Brand Direction + Flow Creative Suite',
+    prompt: 'High-energy commercial video for GONEXT Logistics, dark blue branded delivery fleet driving past golden-hour futuristic glass skyline, cold-chain fresh produce packaging and barcode warehouse scan, real-time GPS route interface, smiling uniformed courier doorstep handoff, aerial dusk city highway finale, 1080x1920 vertical commercial format.',
+    negative: 'Overexposed, shaky camera, low resolution, blurry branding, distorted faces, jitter',
+    motion: 'Fast-paced kinetic match cuts, low-angle highway tracking shot, aerial drone city flyover, crisp end-card reveal',
+    notes: 'Produced by Aiora Media as an end-to-end AI commercial campaign for GONEXT Logistics, blending futuristic cityscapes with authentic cold-chain & last-mile delivery storytelling.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -522,6 +530,7 @@ function initVideoControls() {
   setupVideo('zanotic-video-2', 'zanotic-mute-btn-2', 'zanotic-mute-icon-2', 'zanotic-fs-btn-2', 'Commercial 2');
   setupVideo('ordinary-video', 'ordinary-mute-btn', 'ordinary-mute-icon', 'ordinary-fs-btn', 'The Ordinary');
   setupVideo('evostyle-video', 'evostyle-mute-btn', 'evostyle-mute-icon', 'evostyle-fs-btn', 'Evostyle');
+  setupVideo('gonext-video', 'gonext-mute-btn', 'gonext-mute-icon', 'gonext-fs-btn', 'GONEXT Logistics');
 
   // Automatic Viewport & Scroll Center Detection
   function findFocusedVideo() {
