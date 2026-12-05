@@ -580,6 +580,18 @@ body {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.project-image-wrap video.object-contain,
+.project-image-wrap video:fullscreen,
+.project-image-wrap video:-webkit-full-screen,
+.project-image-wrap video:-moz-full-screen,
+video:fullscreen,
+video:-webkit-full-screen {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #020617 !important;
+}
+
 .project-card:hover .project-image-wrap img,
 .project-card:hover .project-image-wrap:not(.vertical-reel) video {
   transform: scale(1.04);

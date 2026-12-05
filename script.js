@@ -677,6 +677,22 @@ function initVideoControls() {
   setupVideo('evostyle-video', 'evostyle-mute-btn', 'evostyle-mute-icon', 'evostyle-fs-btn', 'Evostyle');
   setupVideo('gonext-video', 'gonext-mute-btn', 'gonext-mute-icon', 'gonext-fs-btn', 'GONEXT Logistics');
 
+  // Preserve strict 9:16 aspect ratio in fullscreen on desktop/laptop screens
+  function syncFullscreenAspectRatio() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    registeredVideos.forEach(item => {
+      if (fsEl === item.video) {
+        item.video.classList.remove('object-cover');
+        item.video.classList.add('object-contain');
+      } else {
+        item.video.classList.remove('object-contain');
+        item.video.classList.add('object-cover');
+      }
+    });
+  }
+  document.addEventListener('fullscreenchange', syncFullscreenAspectRatio);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenAspectRatio);
+
   // Automatic Viewport & Scroll Center Detection
   function findFocusedVideo() {
     const viewportCenter = window.innerHeight / 2;
