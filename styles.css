@@ -685,6 +685,32 @@ body {
   box-shadow: 0 4px 15px var(--accent-glow);
 }
 
+/* 4K Certificate Viewer Modal */
+.cert-viewer-viewport {
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cert-viewer-viewport.grabbing {
+  cursor: grabbing;
+}
+
+.cert-viewer-viewport img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  transition: transform 0.15s ease-out;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* ==========================================================================
    SMARTPHONE & RESPONSIVE MOBILE OPTIMIZATIONS
    ========================================================================== */

@@ -832,15 +832,30 @@
             <p class="text-[11px] text-slate-500 dark:text-slate-400">Commercial generative workflows, monetization, and brand marketing.</p>
           </div>
 
-          <!-- Cert 2: Prompt Engineering -->
-          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-slate-900 dark:text-white font-display">Prompt Engineering</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-sky-300 font-semibold border border-blue-200 dark:border-blue-800">
+          <!-- Cert 2: One Million Prompters (Prompt Engineering) -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-blue-500/60 transition-colors">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-900 dark:text-white font-display">One Million Prompters</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-sky-300 font-semibold border border-blue-200 dark:border-blue-800 shrink-0">
                 Certified ✓
               </span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">High-precision multimodal prompting, syntax architecture, and output locking.</p>
+            <div class="flex items-center gap-3">
+              <button type="button" class="cert-preview-clickable group/cert relative w-20 h-14 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 cursor-pointer bg-white shadow-2xs" title="Click to inspect 4K Certificate">
+                <img src="assets/one_million_prompters_certificate_preview.png" alt="One Million Prompters Certificate of Completion - Ridhil P" class="w-full h-full object-cover group-hover/cert:scale-105 transition-transform" loading="lazy" />
+              </button>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mb-1.5">Prompt Engineering · Dubai Future Foundation &amp; DCAI</p>
+                <div class="flex items-center gap-3 text-[11px] font-mono">
+                  <button type="button" class="inspect-cert-btn text-blue-600 dark:text-sky-400 hover:underline font-semibold cursor-pointer inline-flex items-center gap-0.5">
+                    <span>View 4K</span> <span>↗</span>
+                  </button>
+                  <a href="assets/one_million_prompters_certificate.pdf" download="One_Million_Prompters_Certificate_Ridhil_P.pdf" class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-sky-400 transition-colors font-medium inline-flex items-center gap-0.5">
+                    <span>PDF</span> <span>↓</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Cert 3: AI Content Creation -->
@@ -1069,6 +1084,73 @@
         <a href="mailto:richuridhil@gmail.com?subject=Project%20Collaboration%20-%20Ridhil%20Portfolio" class="text-xs sm:text-sm font-medium text-slate-400 hover:text-sky-400 transition-colors inline-flex items-center gap-1.5 cursor-pointer group">
           <span>Or send an email directly</span>
           <span class="group-hover:translate-x-1 transition-transform text-sky-400">→</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       4K CERTIFICATE INSPECTION MODAL (FULL ULTRA-HD VIEWER)
+       ========================================================================== -->
+  <div id="certificate-modal" class="modal-overlay fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl max-w-6xl w-full p-4 sm:p-6 shadow-2xl flex flex-col max-h-[96vh] overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-sky-400 font-bold">Verified Credential</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800">4K Master (4800 × 3398 px)</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Dubai Future Foundation</span>
+          </div>
+          <h3 id="cert-modal-title" class="text-lg sm:text-2xl font-black font-display text-slate-900 dark:text-white truncate">
+            One Million Prompters — Certificate of Completion
+          </h3>
+          <p class="text-xs font-mono text-slate-500 truncate">Awarded to Ridhil P · Crown Prince of Dubai Initiative</p>
+        </div>
+
+        <!-- Controls & Close -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Zoom Controls -->
+          <div class="hidden sm:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
+            <button type="button" id="cert-zoom-out-btn" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer" title="Zoom Out (-)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+            </button>
+            <span id="cert-zoom-level" class="text-xs font-mono px-2 min-w-[3.2rem] text-center text-slate-700 dark:text-slate-200">100%</span>
+            <button type="button" id="cert-zoom-in-btn" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer" title="Zoom In (+)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            </button>
+            <button type="button" id="cert-zoom-reset-btn" class="px-2 py-1 text-xs font-mono rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer" title="Reset to default scale">
+              Reset
+            </button>
+          </div>
+
+          <!-- Download Official PDF -->
+          <a href="assets/one_million_prompters_certificate.pdf" download="One_Million_Prompters_Certificate_Ridhil_P.pdf" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-sky-500 dark:hover:text-slate-900 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 text-xs font-mono border border-slate-200 dark:border-slate-700" title="Download Official Vector PDF">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span class="hidden md:inline">Download PDF</span>
+          </a>
+
+          <!-- Close Modal -->
+          <button type="button" id="close-cert-modal-btn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Viewer Canvas / Viewport with Pan & Zoom -->
+      <div id="cert-viewport" class="cert-viewer-viewport relative flex-1 min-h-[320px] sm:min-h-[460px] md:min-h-[580px] overflow-hidden bg-slate-100/70 dark:bg-slate-950/70 rounded-xl my-3 sm:my-4 border border-slate-200/60 dark:border-slate-800 p-2 sm:p-4">
+        <img id="cert-full-image" src="assets/one_million_prompters_certificate_4k.png" alt="Ridhil P - One Million Prompters Certificate of Completion 4K Ultra-HD" class="max-w-full max-h-[72vh] object-contain rounded-lg shadow-xl mx-auto select-none" draggable="false" />
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-between text-xs text-slate-500 font-mono pt-2 border-t border-slate-200 dark:border-slate-800 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span>💡 Mouse wheel or buttons to zoom · Click and drag to pan when zoomed</span>
+        </div>
+        <a href="assets/one_million_prompters_certificate_4k.png" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-sky-400 hover:underline flex items-center gap-1 font-semibold">
+          <span>Direct Master 4K PNG (4800 × 3398)</span> ↗
         </a>
       </div>
 
