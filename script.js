@@ -631,6 +631,11 @@ function initVideoControls() {
     });
 
     function enterFullscreen() {
+      // Force 9:16 contain ratio before entering fullscreen
+      video.style.setProperty('object-fit', 'contain', 'important');
+      video.classList.remove('object-cover');
+      video.classList.add('object-contain', 'fs-9-16');
+
       if (video.requestFullscreen) {
         video.requestFullscreen();
       } else if (video.webkitRequestFullscreen) {
@@ -682,10 +687,12 @@ function initVideoControls() {
     const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
     registeredVideos.forEach(item => {
       if (fsEl === item.video) {
+        item.video.style.setProperty('object-fit', 'contain', 'important');
         item.video.classList.remove('object-cover');
-        item.video.classList.add('object-contain');
+        item.video.classList.add('object-contain', 'fs-9-16');
       } else {
-        item.video.classList.remove('object-contain');
+        item.video.style.removeProperty('object-fit');
+        item.video.classList.remove('object-contain', 'fs-9-16');
         item.video.classList.add('object-cover');
       }
     });

@@ -580,12 +580,26 @@ body {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-image-wrap video.object-contain,
-.project-image-wrap video:fullscreen,
-.project-image-wrap video:-webkit-full-screen,
-.project-image-wrap video:-moz-full-screen,
-video:fullscreen,
+.project-image-wrap video.fs-9-16 {
+  object-fit: contain !important;
+  background-color: #020617 !important;
+}
+
+video:fullscreen {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #020617 !important;
+}
+
 video:-webkit-full-screen {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #020617 !important;
+}
+
+video:-moz-full-screen {
   object-fit: contain !important;
   width: 100% !important;
   height: 100% !important;
