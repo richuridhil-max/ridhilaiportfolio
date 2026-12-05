@@ -169,6 +169,14 @@ const promptDatabase = {
     motion: 'Smooth orbital rotation on pedestal, gentle window shadow movement, focused product reveal',
     notes: 'Directed and edited as an authentic, high-converting skincare product showcase emphasizing minimalism, clean ingredients, and pristine studio lighting.'
   },
+  'evostyle': {
+    title: 'Evostyle — Luxury Fashion Boutique Commercial',
+    tools: 'AI Video Generation + Cinematic Fashion Direction + Flow Creative Suite',
+    prompt: 'Cinematic boutique fashion commercial for Evostyle ("We style, You smile."), twilight luxury SUV arrival outside illuminated glass storefront, model browsing vibrant embroidered ethnic collections, tactile fabric macro close-ups, confident editorial aisle walk in ivory gold-embroidered salwar suit, 720x1280 vertical commercial format, warm boutique color grade.',
+    negative: 'Overexposed, shaky camera, low resolution, unnatural reflections, distorted fabric, jitter',
+    motion: 'Dynamic exterior arrival whip pan, macro textile detail cuts, smooth front-facing editorial runway tracking shot',
+    notes: 'Directed and edited as a full-storyline luxury boutique commercial combining automotive arrival prestige, tactile craftsmanship details, and an editorial runway reveal.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -513,6 +521,7 @@ function initVideoControls() {
   setupVideo('zanotic-video', 'zanotic-mute-btn', 'zanotic-mute-icon', 'zanotic-fs-btn', 'Commercial 1');
   setupVideo('zanotic-video-2', 'zanotic-mute-btn-2', 'zanotic-mute-icon-2', 'zanotic-fs-btn-2', 'Commercial 2');
   setupVideo('ordinary-video', 'ordinary-mute-btn', 'ordinary-mute-icon', 'ordinary-fs-btn', 'The Ordinary');
+  setupVideo('evostyle-video', 'evostyle-mute-btn', 'evostyle-mute-icon', 'evostyle-fs-btn', 'Evostyle');
 
   // Automatic Viewport & Scroll Center Detection
   function findFocusedVideo() {
