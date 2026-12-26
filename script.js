@@ -186,6 +186,14 @@ const promptDatabase = {
     motion: 'Dynamic sleigh flyover, comedic landing cut, smooth office walk-in, travel montage transitions, glowing suitcase end-card reveal',
     notes: 'Directed and edited as a festive seasonal brand campaign for TravelX Tours featuring realistic Santa character consistency, synchronized Malayalam narration, and rich holiday destination visuals.'
   },
+  'cocowhite': {
+    title: 'CoCoWhite — Facial Tissue Commercial',
+    tools: 'AI Video Generation + Lifestyle Brand Direction + Flow Creative Suite',
+    prompt: 'Seamless lifestyle commercial for CoCoWhite facial tissues ("A Little Essential. Everywhere."), rhythmic tissue-pull match cuts across child painting, fine dining, golden-hour bedroom, office coffee spill, luxury car console, fitness studio, kitchen prep, and baby care, finishing with macro water-droplet splash on purple-blue gradient box, 1080x1920 vertical format.',
+    negative: 'Overexposed, shaky camera, low resolution, distorted hands, blurry packaging, jitter',
+    motion: 'Rhythmic tissue-pull match-cut transitions, macro droplet studio reveal, sleek reflective studio packshot',
+    notes: 'Directed and edited as a high-retention everyday lifestyle commercial showcasing CoCoWhite packaging consistency across diverse daily scenes and dynamic product close-ups.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -690,6 +698,7 @@ function initVideoControls() {
   setupVideo('evostyle-video', 'evostyle-mute-btn', 'evostyle-mute-icon', 'evostyle-fs-btn', 'Evostyle');
   setupVideo('gonext-video', 'gonext-mute-btn', 'gonext-mute-icon', 'gonext-fs-btn', 'GONEXT Logistics');
   setupVideo('travelx-video', 'travelx-mute-btn', 'travelx-mute-icon', 'travelx-fs-btn', 'TravelX Tours');
+  setupVideo('cocowhite-video', 'cocowhite-mute-btn', 'cocowhite-mute-icon', 'cocowhite-fs-btn', 'CoCoWhite');
 
   // Preserve strict 9:16 aspect ratio in fullscreen on desktop/laptop screens
   function syncFullscreenAspectRatio() {
