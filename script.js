@@ -194,6 +194,14 @@ const promptDatabase = {
     motion: 'Rhythmic tissue-pull match-cut transitions, macro droplet studio reveal, sleek reflective studio packshot',
     notes: 'Directed and edited as a high-retention everyday lifestyle commercial showcasing CoCoWhite packaging consistency across diverse daily scenes and dynamic product close-ups.'
   },
+  'tuscani': {
+    title: 'Tuscani Tapware — Luxury Faucet Commercial',
+    tools: 'AI Video Generation + Character Lip-Sync + Narrative Brand Direction',
+    prompt: 'Comedic luxury commercial for Tuscani Tapware Singapore, Uncle Tan spying through a brass telescope as a Tuscani box arrives at his sister Mei\'s sunlit villa, sneaking inside to test a brushed-gold architectural waterfall basin tap in an emerald marble bathroom, crisp product hero end-card ("Where Function Meets Timeless Design"), 1080x1920 vertical format.',
+    negative: 'Overexposed, shaky camera, low resolution, distorted faces, unnatural water flow, jitter',
+    motion: 'Spy-comedy sneaky pans, close-up waterfall faucet flow reveal, playful dialogue reaction cuts, studio packshot transition',
+    notes: 'Directed and edited as a story-driven brand film blending comedic character acting, synchronized English dialogue, and luxury architectural bathroom product cinematography.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -699,6 +707,7 @@ function initVideoControls() {
   setupVideo('gonext-video', 'gonext-mute-btn', 'gonext-mute-icon', 'gonext-fs-btn', 'GONEXT Logistics');
   setupVideo('travelx-video', 'travelx-mute-btn', 'travelx-mute-icon', 'travelx-fs-btn', 'TravelX Tours');
   setupVideo('cocowhite-video', 'cocowhite-mute-btn', 'cocowhite-mute-icon', 'cocowhite-fs-btn', 'CoCoWhite');
+  setupVideo('tuscani-video', 'tuscani-mute-btn', 'tuscani-mute-icon', 'tuscani-fs-btn', 'Tuscani Tapware');
 
   // Preserve strict 9:16 aspect ratio in fullscreen on desktop/laptop screens
   function syncFullscreenAspectRatio() {
