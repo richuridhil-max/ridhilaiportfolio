@@ -178,6 +178,14 @@ const promptDatabase = {
     motion: 'Fast-paced kinetic match cuts, low-angle highway tracking shot, aerial drone city flyover, crisp end-card reveal',
     notes: 'Produced by Aiora Media as an end-to-end AI commercial campaign for GONEXT Logistics, blending futuristic cityscapes with authentic cold-chain & last-mile delivery storytelling.'
   },
+  'travelx': {
+    title: 'TravelX Tours — Santa Christmas Commercial',
+    tools: 'AI Video Generation + Lip-Sync Voiceover + Flow Creative Suite',
+    prompt: 'Festive cinematic AI commercial for TravelX Tours starring Santa Claus landing a glowing reindeer sleigh in front of illuminated India Gate at night, opening a branded TravelX gift box revealing Bali, Vietnam cruise, snowy Alpine cable car, and Eiffel Tower family travel montages, closing with miniature winter diorama suitcase, 1080x1920 vertical format.',
+    negative: 'Overexposed, shaky camera, low resolution, distorted faces, blurry branding, jitter',
+    motion: 'Dynamic sleigh flyover, comedic landing cut, smooth office walk-in, travel montage transitions, glowing suitcase end-card reveal',
+    notes: 'Directed and edited as a festive seasonal brand campaign for TravelX Tours featuring realistic Santa character consistency, synchronized Malayalam narration, and rich holiday destination visuals.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -681,6 +689,7 @@ function initVideoControls() {
   setupVideo('zanotic-video-2', 'zanotic-mute-btn-2', 'zanotic-mute-icon-2', 'zanotic-fs-btn-2', 'Commercial 2');
   setupVideo('evostyle-video', 'evostyle-mute-btn', 'evostyle-mute-icon', 'evostyle-fs-btn', 'Evostyle');
   setupVideo('gonext-video', 'gonext-mute-btn', 'gonext-mute-icon', 'gonext-fs-btn', 'GONEXT Logistics');
+  setupVideo('travelx-video', 'travelx-mute-btn', 'travelx-mute-icon', 'travelx-fs-btn', 'TravelX Tours');
 
   // Preserve strict 9:16 aspect ratio in fullscreen on desktop/laptop screens
   function syncFullscreenAspectRatio() {
