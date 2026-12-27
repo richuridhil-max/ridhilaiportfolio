@@ -210,6 +210,14 @@ const promptDatabase = {
     motion: 'Smooth waterfront tracking shots, intimate neck-spray close-up, boutique storefront pan, marble tabletop hero bottle reveal',
     notes: 'Directed as a high-fashion narrative fragrance film pairing conversational street storytelling, clean label consistency, and warm editorial lighting in 1080x1920.'
   },
+  'alsafa': {
+    title: 'Al Safa Dates — Luxury Product Commercial',
+    tools: 'AI Video Generation + Macro Food Cinematography + Rhythmic Edit',
+    prompt: 'Studio luxury commercial for Al Safa Dates (Product of K.S.A.), rim-lit single golden date emerging from darkness with dramatic optical flare, beat-synced overhead and hero packshots of Sukary Ritab, Ajwa Al Madina, Majdol, Saga\'e Nuts, and Rabe\'a varieties on dark slate stone, ultra-macro honey nectar droplet reveal, Al Safa palm emblem end-card, 1080x1920 vertical format.',
+    negative: 'Label blur, distorted Arabic typography, flat studio lighting, jittery transitions, washed-out shadows',
+    motion: 'Beat-matched top-down pack rotations, snap-zoom variety cuts, ultra-macro nectar drip, symmetrical slate lineup reveal',
+    notes: 'Engineered as a high-tempo studio product film emphasizing crisp Arabic/English label fidelity, rich amber rim lighting, and tactile macro food textures.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -926,6 +934,7 @@ function initVideoControls() {
   setupVideo('cocowhite-video', 'cocowhite-mute-btn', 'cocowhite-mute-icon', 'cocowhite-fs-btn', 'CoCoWhite');
   setupVideo('tuscani-video', 'tuscani-mute-btn', 'tuscani-mute-icon', 'tuscani-fs-btn', 'Tuscani Tapware');
   setupVideo('azur-video', 'azur-mute-btn', 'azur-mute-icon', 'azur-fs-btn', 'Azur Perfume');
+  setupVideo('alsafa-video', 'alsafa-mute-btn', 'alsafa-mute-icon', 'alsafa-fs-btn', 'Al Safa Dates');
 
   // Preserve strict 9:16 aspect ratio and toggle native controls in fullscreen
   function syncFullscreenAspectRatio() {
