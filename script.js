@@ -202,6 +202,14 @@ const promptDatabase = {
     motion: 'Spy-comedy sneaky pans, close-up waterfall faucet flow reveal, playful dialogue reaction cuts, studio packshot transition',
     notes: 'Directed and edited as a story-driven brand film blending comedic character acting, synchronized English dialogue, and luxury architectural bathroom product cinematography.'
   },
+  'azur': {
+    title: 'Azur (Scentara Arabian) — Luxury Perfume Commercial',
+    tools: 'AI Video Generation + Character Lip-Sync + Luxury Brand Direction',
+    prompt: 'Luxury fragrance commercial for Azur by Scentara Arabian, stylish dark-haired man in a tailored black coat strolling along a golden-hour waterfront as admirers ask about his scent, applying the sculpted gold-capped Azur Extrait de Parfum bottle, passing a Scentara Arabian boutique, and placing the amber glass flacon on white marble before a warm evening embrace, golden brand end-card, 1080x1920 vertical format.',
+    negative: 'Text distortion on bottle label, flat lighting, low resolution, jerky motion, washed-out colors',
+    motion: 'Smooth waterfront tracking shots, intimate neck-spray close-up, boutique storefront pan, marble tabletop hero bottle reveal',
+    notes: 'Directed as a high-fashion narrative fragrance film pairing conversational street storytelling, clean label consistency, and warm editorial lighting in 1080x1920.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -800,6 +808,7 @@ function initVideoControls() {
   setupVideo('travelx-video', 'travelx-mute-btn', 'travelx-mute-icon', 'travelx-fs-btn', 'TravelX Tours');
   setupVideo('cocowhite-video', 'cocowhite-mute-btn', 'cocowhite-mute-icon', 'cocowhite-fs-btn', 'CoCoWhite');
   setupVideo('tuscani-video', 'tuscani-mute-btn', 'tuscani-mute-icon', 'tuscani-fs-btn', 'Tuscani Tapware');
+  setupVideo('azur-video', 'azur-mute-btn', 'azur-mute-icon', 'azur-fs-btn', 'Azur Perfume');
 
   // Preserve strict 9:16 aspect ratio and toggle native controls in fullscreen
   function syncFullscreenAspectRatio() {
