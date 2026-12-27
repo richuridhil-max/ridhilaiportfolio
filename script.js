@@ -536,17 +536,35 @@ function showToast(message) {
   }, 3200);
 }
 
-// 6. VIDEO PLAYER CONTROLS (FULLSCREEN, SMOOTH SCROLL-SYNC & RELIABLE TAP)
+// 6. VIDEO PLAYER CONTROLS (DESKTOP HOVER-SOUND / CLICK-RESTART & MOBILE REEL MODE)
 function initVideoControls() {
   const registeredVideos = [];
-  const isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let soundEnabled = true;      // Auto-sound once user unlocks audio via genuine tap/click
-  let userInteracted = false;   // Browser audio unlock tracker (click/keydown ONLY, never scroll)
-  let activeController = null;  // Currently active sounding video
+  const desktopQuery = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+  const isDesktopMode = () => (desktopQuery ? desktopQuery.matches : window.innerWidth >= 1024);
 
-  // Safe play helper: retries muted if browser blocks unmuted autoplay
-  function safePlay(controller, wantSound) {
+  let soundEnabled = true;        // Tracks whether audio is allowed (mute button toggles this)
+  let userInteracted = false;     // Browser audio unlock tracker (click/keydown only)
+  let activeController = null;    // Currently active reel (mobile) or sounding card (desktop)
+  let hoveredController = null;   // Card currently under cursor on PC
+  let hoverAudioHintShown = false;
+
+  // Rewind video safely to 0:00 without triggering network reload
+  function resetToStart(video) {
+    if (!video) return;
+    if (video.readyState >= 1 && video.currentTime > 0.05) {
+      try {
+        video.currentTime = 0;
+      } catch (_) {}
+    }
+  }
+
+  // Safe play helper: optional start from 0:00 and automatic muted fallback if autoplay blocks audio
+  function safePlay(controller, wantSound, fromStart = false) {
     const { video } = controller;
+    if (fromStart) {
+      resetToStart(video);
+    }
+
     video.muted = !wantSound;
     controller.updateMuteState();
 
@@ -554,29 +572,20 @@ function initVideoControls() {
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch((err) => {
         if (err && err.name === 'AbortError') return;
-        // If unmuted playback is blocked by browser autoplay policy, fall back to muted playback so video never freezes
         if (!video.muted) {
           video.muted = true;
           controller.updateMuteState();
+          if (isDesktopMode() && hoveredController === controller && !hoverAudioHintShown) {
+            hoverAudioHintShown = true;
+            showToast('Click any video once to enable hover audio 🔊');
+          }
           video.play().catch(() => {});
         }
       });
     }
   }
 
-  // Unlock audio ONLY on genuine click/keydown gestures (never scroll/pointerdown to avoid tap race or freeze)
-  function unlockAudioFromGesture(e) {
-    if (userInteracted) return;
-    // Let direct video/mute clicks handle their own playback transition cleanly without double-toggling
-    if (e.target && e.target.closest && e.target.closest('.project-image-wrap')) return;
-    userInteracted = true;
-    updateActiveVideoOnScroll();
-  }
-
-  document.addEventListener('click', unlockAudioFromGesture, { passive: true });
-  document.addEventListener('keydown', unlockAudioFromGesture, { passive: true });
-
-  // Helper to mute all other videos without freezing visible ones
+  // Helper to mute all other videos without freezing visible desktop previews
   function muteOtherVideos(currentVideo) {
     registeredVideos.forEach(item => {
       if (item.video !== currentVideo && !item.video.muted) {
@@ -585,6 +594,44 @@ function initVideoControls() {
       }
     });
   }
+
+  // Helper for mobile reel mode: pause, mute, and optionally rewind all non-active cards
+  function pauseOtherVideos(currentVideo, resetTime = false) {
+    registeredVideos.forEach(item => {
+      if (item.video !== currentVideo) {
+        item.video.muted = true;
+        if (!item.video.paused) {
+          item.video.pause();
+        }
+        if (resetTime) {
+          resetToStart(item.video);
+        }
+        item.userPaused = false;
+        item.hideCenterBadge();
+        item.updateMuteState();
+      }
+    });
+  }
+
+  // Unlock audio ONLY on genuine click/keydown gestures (never scroll/pointerdown)
+  function unlockAudioFromGesture(e) {
+    if (userInteracted) return;
+    if (e.target && e.target.closest && e.target.closest('.project-image-wrap')) return;
+    userInteracted = true;
+
+    if (isDesktopMode()) {
+      if (hoveredController && soundEnabled && !hoveredController.userPaused) {
+        activeController = hoveredController;
+        muteOtherVideos(hoveredController.video);
+        safePlay(hoveredController, true, false);
+      }
+    } else {
+      syncPlaybackOnViewportChange();
+    }
+  }
+
+  document.addEventListener('click', unlockAudioFromGesture, { passive: true });
+  document.addEventListener('keydown', unlockAudioFromGesture, { passive: true });
 
   function setupVideo(videoId, muteBtnId, muteIconId, fsBtnId, label) {
     const video = document.getElementById(videoId);
@@ -651,11 +698,14 @@ function initVideoControls() {
 
     const controller = {
       video,
+      wrap,
       muteBtn,
       muteIcon,
       label,
       isVisible: false,
       userPaused: false,
+      hasClickedRestart: false,
+      hideCenterBadge,
       updateMuteState
     };
     registeredVideos.push(controller);
@@ -674,14 +724,43 @@ function initVideoControls() {
       }
     });
 
-    // Hover on desktop mouse switches active audio cleanly without freezing other cards
-    const card = video.closest('.project-card');
-    if (card && isFinePointer) {
-      card.addEventListener('mouseenter', () => {
-        if (soundEnabled && userInteracted && !controller.userPaused && activeController !== controller) {
+    // Desktop Hover Behavior: sound plays ONLY on the video box the mouse touches; silent everywhere else
+    if (wrap) {
+      wrap.addEventListener('mouseenter', () => {
+        if (!isDesktopMode()) return;
+        hoveredController = controller;
+        controller.hasClickedRestart = false;
+
+        if (soundEnabled && !controller.userPaused) {
           activeController = controller;
           muteOtherVideos(video);
-          safePlay(controller, true);
+          safePlay(controller, true, false);
+        }
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        if (!isDesktopMode()) return;
+        if (hoveredController === controller) {
+          hoveredController = null;
+        }
+        controller.hasClickedRestart = false;
+
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fsEl === video) return;
+
+        video.muted = true;
+        updateMuteState();
+        if (activeController === controller) {
+          activeController = null;
+        }
+
+        // Keep desktop preview animating silently if user paused while hovering
+        if (controller.userPaused) {
+          controller.userPaused = false;
+          hideCenterBadge();
+          if (controller.isVisible) {
+            safePlay(controller, false, false);
+          }
         }
       });
     }
@@ -696,7 +775,7 @@ function initVideoControls() {
           soundEnabled = true;
           activeController = controller;
           muteOtherVideos(video);
-          safePlay(controller, true);
+          safePlay(controller, true, false);
           showCenterBadge('soundOn');
           showToast(`${label} sound ON 🔊`);
         } else {
@@ -720,8 +799,17 @@ function initVideoControls() {
 
     function enterFullscreen() {
       userInteracted = true;
+      soundEnabled = true;
       activeController = controller;
-      muteOtherVideos(video);
+      controller.userPaused = false;
+      controller.hasClickedRestart = true;
+      hideCenterBadge();
+
+      if (isDesktopMode()) {
+        muteOtherVideos(video);
+      } else {
+        pauseOtherVideos(video, true);
+      }
 
       // Force 9:16 contain ratio and enable native player controls inside fullscreen
       video.style.setProperty('object-fit', 'contain', 'important');
@@ -729,12 +817,9 @@ function initVideoControls() {
       video.classList.add('object-contain', 'fs-9-16');
       video.controls = true;
 
-      if (video.paused) {
-        safePlay(controller, soundEnabled);
-      } else if (soundEnabled && video.muted) {
-        video.muted = false;
-        updateMuteState();
-      }
+      // On PC, entering fullscreen always restarts from 0:00 with sound ON
+      const restartFromZero = isDesktopMode();
+      safePlay(controller, true, restartFromZero);
 
       if (video.requestFullscreen) {
         video.requestFullscreen();
@@ -754,7 +839,7 @@ function initVideoControls() {
       });
     }
 
-    // Double click on desktop enters fullscreen
+    // Double click on desktop enters fullscreen from start
     video.addEventListener('dblclick', (e) => {
       e.stopPropagation();
       enterFullscreen();
@@ -765,30 +850,62 @@ function initVideoControls() {
       if (e) e.stopPropagation();
       userInteracted = true;
 
-      // If video is currently paused -> resume & unmute (if sound enabled)
+      if (isDesktopMode()) {
+        soundEnabled = true;
+        activeController = controller;
+        muteOtherVideos(video);
+
+        // First click on a hovered/previewing PC card always restarts from 0:00 with sound ON
+        if (!controller.hasClickedRestart) {
+          controller.hasClickedRestart = true;
+          controller.userPaused = false;
+          safePlay(controller, true, true);
+          showCenterBadge('soundOn');
+          return;
+        }
+
+        if (video.paused) {
+          controller.userPaused = false;
+          safePlay(controller, true, false);
+          showCenterBadge('play');
+          return;
+        }
+
+        if (video.muted) {
+          controller.userPaused = false;
+          safePlay(controller, true, false);
+          showCenterBadge('soundOn');
+          return;
+        }
+
+        // Already restarted & playing with sound -> pause cleanly
+        controller.userPaused = true;
+        video.pause();
+        showCenterBadge('play', true);
+        return;
+      }
+
+      // Mobile tap behavior: unmute first if muted, otherwise toggle pause/play
       if (video.paused) {
         controller.userPaused = false;
         activeController = controller;
-        muteOtherVideos(video);
-        safePlay(controller, soundEnabled);
+        pauseOtherVideos(video, true);
+        safePlay(controller, soundEnabled, false);
         showCenterBadge(soundEnabled ? 'soundOn' : 'play');
         return;
       }
 
-      // If video is already playing silently (muted) -> first tap turns sound ON instead of pausing!
       if (video.muted) {
         controller.userPaused = false;
         soundEnabled = true;
         activeController = controller;
-        muteOtherVideos(video);
-        video.muted = false;
-        updateMuteState();
+        pauseOtherVideos(video, true);
+        safePlay(controller, true, false);
         showCenterBadge('soundOn');
         showToast(`${label} sound ON 🔊`);
         return;
       }
 
-      // Otherwise video is playing with sound -> pause it cleanly
       controller.userPaused = true;
       video.pause();
       showCenterBadge('play', true);
@@ -824,50 +941,38 @@ function initVideoControls() {
         item.video.classList.remove('object-contain', 'fs-9-16');
         item.video.classList.add('object-cover');
         item.video.controls = false;
+
+        // On PC, exiting fullscreen mutes the card if the mouse isn't hovering over it
+        if (!fsEl && isDesktopMode() && item.wrap && !item.wrap.matches(':hover')) {
+          item.video.muted = true;
+          item.updateMuteState();
+          if (activeController === item) {
+            activeController = null;
+          }
+        }
       }
     });
   }
   document.addEventListener('fullscreenchange', syncFullscreenAspectRatio);
   document.addEventListener('webkitfullscreenchange', syncFullscreenAspectRatio);
 
-  // Use IntersectionObserver so only visible videos play (prevents 148MB bandwidth clog & frozen frames)
-  if ('IntersectionObserver' in window) {
-    const visibilityObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const controller = registeredVideos.find(item => item.video === entry.target);
-        if (!controller) return;
-        controller.isVisible = entry.isIntersecting;
-
-        if (entry.isIntersecting) {
-          if (!controller.userPaused && controller.video.paused) {
-            const shouldSound = soundEnabled && userInteracted && activeController === controller;
-            safePlay(controller, shouldSound);
-          }
-        } else {
-          // Reset manual pause when scrolled completely out of view so it auto-plays cleanly when revisited
-          controller.userPaused = false;
-          controller.video.muted = true;
-          if (!controller.video.paused) {
-            controller.video.pause();
-          }
-          controller.updateMuteState();
-        }
-      });
-      updateActiveVideoOnScroll();
-    }, { rootMargin: '150px 0px', threshold: 0.15 });
-
-    registeredVideos.forEach(item => visibilityObserver.observe(item.video));
-  }
-
-  // Automatic Viewport & Scroll Center Detection for Audio Focus
-  function findFocusedVideo() {
+  // Mobile Reel Finder: returns the centered card only once at least ~45% of the video is in view
+  function findFocusedMobileReel() {
     const viewportCenter = window.innerHeight / 2;
     let bestCandidate = null;
     let minDistance = Infinity;
 
     registeredVideos.forEach(item => {
       const rect = item.video.getBoundingClientRect();
-      if (rect.bottom > 80 && rect.top < window.innerHeight - 80) {
+      if (rect.height <= 0 || rect.width <= 0) return;
+
+      const visibleTop = Math.max(0, rect.top);
+      const visibleBottom = Math.min(window.innerHeight, rect.bottom);
+      const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+      const visibleRatio = visibleHeight / rect.height;
+      const viewportCoverage = window.innerHeight > 0 ? visibleHeight / window.innerHeight : 0;
+
+      if (visibleRatio >= 0.45 || viewportCoverage >= 0.55) {
         const itemCenter = rect.top + rect.height / 2;
         const dist = Math.abs(itemCenter - viewportCenter);
         if (dist < minDistance) {
@@ -880,61 +985,136 @@ function initVideoControls() {
     return bestCandidate;
   }
 
-  // Update which visible video plays (keeping all visible cards smoothly playing muted, only focused gets sound)
-  function updateActiveVideoOnScroll() {
-    const candidate = findFocusedVideo();
+  // PC Mode: visible cards play silently as animations; sound is strictly hover/click only
+  function updateDesktopPreviews() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+
+    registeredVideos.forEach(item => {
+      const rect = item.video.getBoundingClientRect();
+      const inView = rect.width > 0 && rect.height > 0 && rect.bottom > -40 && rect.top < window.innerHeight + 40;
+      item.isVisible = inView;
+
+      if (fsEl === item.video) return;
+
+      if (inView) {
+        const isHovered = item === hoveredController || (item.wrap && item.wrap.matches(':hover'));
+        if (!isHovered) {
+          if (!item.video.muted) {
+            item.video.muted = true;
+            item.updateMuteState();
+          }
+          if (!item.userPaused && item.video.paused) {
+            safePlay(item, false, false);
+          }
+        }
+      } else {
+        item.userPaused = false;
+        item.hasClickedRestart = false;
+        item.hideCenterBadge();
+        item.video.muted = true;
+        if (!item.video.paused) {
+          item.video.pause();
+        }
+        item.updateMuteState();
+      }
+    });
+  }
+
+  // Mobile Mode: strict single-reel playback starting from 0:00 each time you scroll to a card
+  function updateMobileReelOnScroll() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) return;
+
+    const candidate = findFocusedMobileReel();
 
     if (candidate) {
+      const isNewFocus = candidate !== activeController;
+      pauseOtherVideos(candidate.video, true);
       activeController = candidate;
 
-      registeredVideos.forEach(item => {
-        const rect = item.video.getBoundingClientRect();
-        const inViewport = rect.bottom > 0 && rect.top < window.innerHeight;
-
-        if (item === candidate) {
-          if (!item.userPaused) {
-            const wantSound = soundEnabled && userInteracted;
-            if (item.video.paused) {
-              safePlay(item, wantSound);
-            } else if (wantSound && item.video.muted) {
-              muteOtherVideos(item.video);
-              item.video.muted = false;
-              item.updateMuteState();
-            }
-          }
-        } else if (inViewport) {
-          // Keep other visible cards in the same row smoothly playing MUTED (never frozen!)
-          item.video.muted = true;
-          if (!item.userPaused && item.video.paused) {
-            safePlay(item, false);
-          }
-          item.updateMuteState();
+      if (isNewFocus) {
+        candidate.userPaused = false;
+        candidate.hideCenterBadge();
+        safePlay(candidate, soundEnabled && userInteracted, true);
+      } else if (!candidate.userPaused) {
+        const wantSound = soundEnabled && userInteracted;
+        if (candidate.video.paused) {
+          safePlay(candidate, wantSound, false);
+        } else if (wantSound && candidate.video.muted) {
+          candidate.video.muted = false;
+          candidate.updateMuteState();
         }
-      });
-    } else if (activeController) {
-      registeredVideos.forEach(item => {
-        item.video.muted = true;
-        item.updateMuteState();
-      });
+      }
+    } else {
+      pauseOtherVideos(null, true);
       activeController = null;
     }
   }
 
-  // Debounced scroll listener (prevents rapid play/pause thrashing during fast scroll)
+  function syncPlaybackOnViewportChange() {
+    if (isDesktopMode()) {
+      updateDesktopPreviews();
+    } else {
+      updateMobileReelOnScroll();
+    }
+  }
+
+  // IntersectionObserver handles immediate reel start on mobile and silent animations on desktop
+  if ('IntersectionObserver' in window) {
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const controller = registeredVideos.find(item => item.video === entry.target);
+        if (!controller) return;
+        controller.isVisible = entry.isIntersecting;
+
+        if (!entry.isIntersecting) {
+          controller.userPaused = false;
+          controller.hasClickedRestart = false;
+          controller.hideCenterBadge();
+          controller.video.muted = true;
+          if (!controller.video.paused) {
+            controller.video.pause();
+          }
+          if (!isDesktopMode()) {
+            resetToStart(controller.video);
+            if (activeController === controller) {
+              activeController = null;
+            }
+          }
+          controller.updateMuteState();
+        }
+      });
+
+      syncPlaybackOnViewportChange();
+    }, { rootMargin: '0px', threshold: [0, 0.15, 0.45] });
+
+    registeredVideos.forEach(item => visibilityObserver.observe(item.video));
+  }
+
+  // Debounced scroll listener
   let scrollDebounceTimer = null;
   let scrollTicking = false;
   window.addEventListener('scroll', () => {
     if (!scrollTicking) {
       window.requestAnimationFrame(() => {
         clearTimeout(scrollDebounceTimer);
-        scrollDebounceTimer = setTimeout(updateActiveVideoOnScroll, 80);
+        scrollDebounceTimer = setTimeout(syncPlaybackOnViewportChange, 70);
         scrollTicking = false;
       });
       scrollTicking = true;
     }
   }, { passive: true });
 
-  // Initial check on page load
-  setTimeout(updateActiveVideoOnScroll, 250);
+  window.addEventListener('resize', () => {
+    clearTimeout(scrollDebounceTimer);
+    scrollDebounceTimer = setTimeout(syncPlaybackOnViewportChange, 100);
+  }, { passive: true });
+
+  if (desktopQuery && desktopQuery.addEventListener) {
+    desktopQuery.addEventListener('change', syncPlaybackOnViewportChange);
+  }
+
+  // Initial sync on page load
+  setTimeout(syncPlaybackOnViewportChange, 250);
 }
 
