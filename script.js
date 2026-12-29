@@ -218,6 +218,14 @@ const promptDatabase = {
     motion: 'Beat-matched top-down pack rotations, snap-zoom variety cuts, ultra-macro nectar drip, symmetrical slate lineup reveal',
     notes: 'Engineered as a high-tempo studio product film emphasizing crisp Arabic/English label fidelity, rich amber rim lighting, and tactile macro food textures.'
   },
+  'ghs-school': {
+    title: 'GHS Valapattanam — 10th Class Nostalgia Film',
+    tools: 'AI Narrative Cinema + Character Consistency + Malayalam Voiceover Direction',
+    prompt: 'Emotional nostalgic Kerala school short film set at GHS Valapattanam beneath a blooming crimson gulmohar tree, grown alumnus scrolling old class photos on his phone before flashing back to 10th-grade memories — stern teacher at blackboard, morning bus rides, orange sip-ups under the shade, paper planes in class, morning assembly giggles, sharing tiffin rice with omelette, signing autograph books, and smiling together beneath the "GHS VALAPATTANAM" wooden signboard, golden-hour sunlit bokeh, 1080x1920 vertical format.',
+    negative: 'Inconsistent character faces, distorted uniform details, artificial skin, harsh lighting, washed-out colors',
+    motion: 'Warm handheld memory transitions, smooth slow-motion bus and sip-up shots, paper plane tracking pan, final crane pull-out beneath the gulmohar tree',
+    notes: 'Crafted as a heartfelt Malayalam storytelling reel maintaining consistent character identity across childhood and adulthood scenes with evocative acoustic scoring.'
+  },
   'cinema': {
     title: 'Chronos 2099 — Sci-Fi Generative Film',
     tools: 'Nano Banana OmniFlash + Seedance AI Video + Flow',
@@ -935,6 +943,7 @@ function initVideoControls() {
   setupVideo('tuscani-video', 'tuscani-mute-btn', 'tuscani-mute-icon', 'tuscani-fs-btn', 'Tuscani Tapware');
   setupVideo('azur-video', 'azur-mute-btn', 'azur-mute-icon', 'azur-fs-btn', 'Azur Perfume');
   setupVideo('alsafa-video', 'alsafa-mute-btn', 'alsafa-mute-icon', 'alsafa-fs-btn', 'Al Safa Dates');
+  setupVideo('ghs-school-video', 'ghs-school-mute-btn', 'ghs-school-mute-icon', 'ghs-school-fs-btn', 'GHS Valapattanam');
 
   // Preserve strict 9:16 aspect ratio and toggle native controls in fullscreen
   function syncFullscreenAspectRatio() {
